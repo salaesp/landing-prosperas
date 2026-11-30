@@ -48,6 +48,7 @@
 .pr .ci-card2.pink{color:#5a0e22}
 .pr .ci-card2.pink .ci-tag{color:var(--yellow)}
 .pr .ci-card2.pink .pr-btn{background:var(--wine)}
+.pr .ci-card2.soja .ci-tag{color:#b5d8f1}
 .pr .ci-card2.wine .ci-tag{color:var(--yellow)}
 .pr .ci-card2.wine .pr-btn{background:var(--cream);color:var(--cherry)!important}
 /* brillos: uno lento sobre la tarjeta y otro sobre el botón */
@@ -59,7 +60,7 @@
 .pr .ci-card2:nth-child(3)::before{animation-delay:1.6s}
 @keyframes ci-shine{0%,50%{transform:translateX(-90%) rotate(8deg);opacity:0}60%{opacity:1}80%,100%{transform:translateX(90%) rotate(8deg);opacity:0}}
 /* en compu entran todas: sin deslizar */
-@media(min-width:1220px){.pr .ci-swipe{display:none}.pr .ci-track{justify-content:center}}
+@media(min-width:1600px){.pr .ci-swipe{display:none}.pr .ci-track{justify-content:center;padding:0 20px}}
 .pr .ci-two .ci-track{justify-content:center}
 @media(min-width:760px){.pr .ci-two .ci-card2{flex-basis:min(44vw,560px)}}
 @media(prefers-reduced-motion:reduce){.pr .ci-card2::before,.pr .ci-card2 .pr-btn::before,.pr .ci-swipe span{animation:none}}
