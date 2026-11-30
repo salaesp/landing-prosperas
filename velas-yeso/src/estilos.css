@@ -50,11 +50,14 @@
 .pr .vy-pain .pr-ph{min-height:640px}
 @media(max-width:860px){.pr .vy-pain .pr-ph{min-height:420px}}
 
-/* ---- módulos: 4 tarjetas de a dos + lo que incluye ---- */
+/* ---- módulos: 5 tarjetas de a dos (la última, Negocio, a lo ancho) + lo que incluye ---- */
 .pr .vy-mods h2 b{color:var(--cherry)}
 .pr .vy-mods .ae-grid{grid-template-columns:1fr 1fr;align-items:start}
 .pr .vy-mods .ae-area,.pr .vy-mods .ae-area:nth-child(4){grid-column:auto}
 .pr .vy-mods .ae-area:nth-child(odd) .ae-num{background:var(--blue)}
+.pr .vy-mods .ae-area:nth-child(5):last-child{grid-column:1/-1}
+.pr .vy-mods .vy-det li{line-height:1.55}
+.pr .vy-mods .vy-det b{color:var(--cherry)}
 /* el contenido de cada módulo siempre a la vista: los ítems entran de a uno cuando la tarjeta llega a la pantalla
    (donde el navegador no soporta animaciones por scroll, se ven fijos) */
 .pr .vy-learn{margin-top:16px;padding-top:4px;border-top:1px solid var(--line)}
@@ -81,7 +84,7 @@
 .pr .vy-extras>div:nth-child(even) .vy-ico{background:var(--cherry);color:var(--cream)}
 .pr .vy-ico svg{width:26px;height:26px;display:block}
 @media(max-width:1000px){.pr .vy-extras{grid-template-columns:1fr 1fr}}
-@media(max-width:700px){.pr .vy-mods .ae-grid,.pr .vy-extras{grid-template-columns:1fr}}
+@media(max-width:700px){.pr .vy-mods .ae-grid,.pr .vy-extras{grid-template-columns:1fr}.pr .vy-mods .ae-area:nth-child(5):last-child{grid-column:auto}}
 
 /* ---- frase de foco ---- */
 .pr .vy-shift .pr-sub em{font-family:'Yellowtail',cursive;font-style:normal;font-size:1.35em;color:var(--yellow)}

@@ -884,6 +884,9 @@ html{scroll-behavior:smooth}
    ARTEMPRESARIAS · estilos propios (además de los compartidos de Prósperas)
 ============================================================ */
 .ae .pr-btn{text-transform:uppercase}
+/* Tiendup mete el bloque HTML dentro de una sección de UIkit (.page-section.uk-section) que tiene padding arriba y abajo:
+   lo sacamos sin usar el selector "has" (el editor de Tiendup no lo acepta). Esta página tiene una sola sección, así que no toca nada más. */
+.single-page .page-section.uk-section{padding-top:0!important;padding-bottom:0!important}
 
 /* hero bordó */
 .ae-logo{margin-bottom:28px}
@@ -1102,6 +1105,37 @@ html{scroll-behavior:smooth}
 .pr .ae-answer b{color:var(--cherry);font-weight:600}
 .pr .ae-intro .pr-quote{margin-top:34px}
 
+/* ============ contenido nuevo (nov 2026) ============ */
+.pr .ae-shift .pr-tx p:not(.ae-hl):not(.ae-lead2){margin-top:16px}
+.pr .ae-hl b{color:var(--cherry)}
+/* precio: dos planes con .pr-plans3 (pensado para tres) */
+.pr .ae-pay .pr-plans3{grid-template-columns:repeat(2,1fr);max-width:720px}
+.pr .ae-pay h2 b{color:var(--yellow)}
+@media(max-width:820px){.pr .ae-pay .pr-plans3{grid-template-columns:1fr;max-width:420px}}
+.pr .ae-hero .lead{margin-bottom:26px}
+.pr .ae-pay .pr-lede{margin-top:14px}
+.pr .ae-pay .pr-plans3{max-width:840px}
+
+/* ============================================================
+   COLOR DE LA PORTADA: bordó dominante + celeste de la letra
+   (solo esta página: las demás también usan la clase .ae)
+   El bordó toma el lugar del cereza y el celeste el del amarillo.
+============================================================ */
+#artempresarias{--cherry:#9b1f3a;--yellow:#b5d8f1;--blue-lt:#e3f0fa}
+#artempresarias .ae-stripes{background:repeating-linear-gradient(90deg,#9b1f3a 0 30px,#8a1a33 30px 60px)}
+/* hero como el de Prósperas: texto sobre crema y las rayas bordó al lado */
+#artempresarias .ae-logo span{color:var(--wine)}
+#artempresarias .ae-logo .pr-sig{color:var(--wine)}
+#artempresarias .ae-hero h1 em{color:var(--wine)}
+#artempresarias .pr-btn:not(.cream):hover{background:#7a1730;border-color:#7a1730}
+/* los rosas claros pasan a celeste claro */
+#artempresarias .ae-path,#artempresarias .pr-tx.ae-pink,#artempresarias .ae-yv>div,#artempresarias .ae-alt{background:var(--blue-lt)}
+#artempresarias .ae-yv>div:nth-child(2){background:var(--yellow)}
+/* cita sobre celeste */
+#artempresarias .ae-quote{color:var(--wine)}
+#artempresarias .ae-quote h2{color:var(--wine)}
+#artempresarias .ae-quote h2 b{color:var(--wine)}
+
 /* ============================================================
    INICIO · estructura propia con los componentes compartidos
 ============================================================ */
@@ -1164,7 +1198,8 @@ html{scroll-behavior:smooth}
 @keyframes ci-shine{0%,50%{transform:translateX(-90%) rotate(8deg);opacity:0}60%{opacity:1}80%,100%{transform:translateX(90%) rotate(8deg);opacity:0}}
 /* en compu entran todas: sin deslizar */
 @media(min-width:1220px){.pr .ci-swipe{display:none}.pr .ci-track{justify-content:center}}
-@media(min-width:760px){.pr .ci-swipe2{display:none}.pr .ci-two .ci-track{justify-content:center}.pr .ci-two .ci-card2{flex-basis:min(44vw,560px)}}
+.pr .ci-two .ci-track{justify-content:center}
+@media(min-width:760px){.pr .ci-two .ci-card2{flex-basis:min(44vw,560px)}}
 @media(prefers-reduced-motion:reduce){.pr .ci-card2::before,.pr .ci-card2 .pr-btn::before,.pr .ci-swipe span{animation:none}}
 
 /* ---- capaz estás en este punto ---- */
@@ -1329,11 +1364,14 @@ html{scroll-behavior:smooth}
 .pr .vy-pain .pr-ph{min-height:640px}
 @media(max-width:860px){.pr .vy-pain .pr-ph{min-height:420px}}
 
-/* ---- módulos: 4 tarjetas de a dos + lo que incluye ---- */
+/* ---- módulos: 5 tarjetas de a dos (la última, Negocio, a lo ancho) + lo que incluye ---- */
 .pr .vy-mods h2 b{color:var(--cherry)}
 .pr .vy-mods .ae-grid{grid-template-columns:1fr 1fr;align-items:start}
 .pr .vy-mods .ae-area,.pr .vy-mods .ae-area:nth-child(4){grid-column:auto}
 .pr .vy-mods .ae-area:nth-child(odd) .ae-num{background:var(--blue)}
+.pr .vy-mods .ae-area:nth-child(5):last-child{grid-column:1/-1}
+.pr .vy-mods .vy-det li{line-height:1.55}
+.pr .vy-mods .vy-det b{color:var(--cherry)}
 /* el contenido de cada módulo siempre a la vista: los ítems entran de a uno cuando la tarjeta llega a la pantalla
    (donde el navegador no soporta animaciones por scroll, se ven fijos) */
 .pr .vy-learn{margin-top:16px;padding-top:4px;border-top:1px solid var(--line)}
@@ -1360,7 +1398,7 @@ html{scroll-behavior:smooth}
 .pr .vy-extras>div:nth-child(even) .vy-ico{background:var(--cherry);color:var(--cream)}
 .pr .vy-ico svg{width:26px;height:26px;display:block}
 @media(max-width:1000px){.pr .vy-extras{grid-template-columns:1fr 1fr}}
-@media(max-width:700px){.pr .vy-mods .ae-grid,.pr .vy-extras{grid-template-columns:1fr}}
+@media(max-width:700px){.pr .vy-mods .ae-grid,.pr .vy-extras{grid-template-columns:1fr}.pr .vy-mods .ae-area:nth-child(5):last-child{grid-column:auto}}
 
 /* ---- frase de foco ---- */
 .pr .vy-shift .pr-sub em{font-family:'Yellowtail',cursive;font-style:normal;font-size:1.35em;color:var(--yellow)}
@@ -1489,13 +1527,13 @@ html{scroll-behavior:smooth}
     </div>
   </section>
 
-  <!-- TODO LO QUE VAS A APRENDER: 4 módulos, el contenido siempre visible; los ítems aparecen de a uno al llegar (solo CSS) -->
+  <!-- TODO LO QUE VAS A APRENDER: 5 módulos, el contenido siempre visible; los ítems aparecen de a uno al llegar (solo CSS) -->
   <section class="pr-sec ae-areas vy-mods" id="aprendes">
     <div class="pr-wrap">
       <div class="pr-head" style="margin-bottom:48px">
         <span class="lbl">Adentro del curso</span>
         <h2>Todo lo que vas a <b>aprender</b></h2>
-        <p class="pr-lede">Cuatro módulos para aprender a crear tus productos desde cero, entender la técnica y empezar a darle forma a tu propio proyecto.</p>
+        <p class="pr-lede">Cinco módulos para aprender a crear tus productos desde cero, entender la técnica y empezar a darle forma a tu propio proyecto.</p>
       </div>
       <div class="ae-grid">
         <article class="ae-area"><span class="ae-num">1</span><h3>Velas en recipientes</h3><p class="q">Todo lo necesario para formular, preparar y evaluar tus velas.</p><div class="vy-learn"><p class="ae-kicker2">Qué aprendés</p><ul class="ae-list">
@@ -1515,14 +1553,18 @@ html{scroll-behavior:smooth}
           <li>Difusores.</li>
           <li>Piezas decorativas.</li>
         </ul><p class="vy-note">Además vemos preparación, pintura, decoración y barnizado para que puedas terminar correctamente cada pieza.</p></div></article>
-        <article class="ae-area"><span class="ae-num">3</span><h3>Productos aromáticos</h3><p class="q">Un ebook con formulaciones para ampliar tu línea de productos.</p><div class="vy-learn"><p class="ae-kicker2">Qué aprendés</p><ul class="ae-list">
+        <article class="ae-area"><span class="ae-num">3</span><h3>Ebook de wax melts y velas de molde</h3><p class="q">Te enseño a crear wax melts y velas de molde con mi propia fórmula de blend de cera, para que no tengas que comprar una ya preparada.</p><div class="vy-learn"><p class="ae-kicker2">Qué aprendés</p><ul class="ae-list vy-det">
+          <li><b>Wax melts:</b> aprendé a fabricar estas piezas aromáticas de cera que se utilizan en hornitos, con sus propias características de elaboración.</li>
+          <li><b>Velas de molde:</b> conocé las ceras y proporciones que utilizo para hacer velas decorativas que mantienen su forma fuera del recipiente.</li>
+        </ul></div></article>
+        <article class="ae-area"><span class="ae-num">4</span><h3>Productos aromáticos</h3><p class="q">Un ebook con formulaciones para ampliar tu línea de productos.</p><div class="vy-learn"><p class="ae-kicker2">Qué aprendés</p><ul class="ae-list">
           <li>Home spray.</li>
           <li>Difusores de varillas.</li>
           <li>Difusores para auto.</li>
           <li>Blends aromáticos.</li>
           <li>Otras formulaciones.</li>
         </ul></div></article>
-        <article class="ae-area"><span class="ae-num">4</span><h3>Negocio</h3><p class="q">Porque si tu idea es vender, también necesitás llevar lo que aprendiste a un emprendimiento.</p><div class="vy-learn"><p class="ae-kicker2">Qué aprendés</p><ul class="ae-list">
+        <article class="ae-area"><span class="ae-num">5</span><h3>Negocio</h3><p class="q">Porque si tu idea es vender, también necesitás llevar lo que aprendiste a un emprendimiento.</p><div class="vy-learn"><p class="ae-kicker2">Qué aprendés</p><ul class="ae-list">
           <li>Cómo calcular costos.</li>
           <li>Cómo organizar pedidos.</li>
           <li>Cómo pensar tus productos.</li>
